@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get one email when it is ready: Spider Confidence Workbook</title>
+  
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header class="site"><div class="wrap"><a href="/">Spider Confidence Workbook</a></div></header>
+  <main><div class="wrap stack">
+    <h1>Get one email when it is ready.</h1>
+    <p>The workbook is not on sale yet. Leave your email and you will get one message when it launches, and nothing else.</p>
+    <form class="card stack" method="post" action="/api/signup">
+      <input type="hidden" name="source" value="notify">
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div>
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
+      </div>
+      <label class="check"><input type="checkbox" name="consent" value="yes" required><span>Send me one email when the workbook is ready. I can ask for my email to be deleted at any time. <a href="/privacy/">How my email is kept</a></span></label>
+      <button class="btn block" type="submit">Tell me when it is ready</button>
+    </form>
+    <p><a class="textlink" href="/">Back to the workbook page</a></p>
+  </div></main>
+  <footer class="site"><div class="wrap">
+    <span>Spider Confidence Workbook</span>
+    <a href="/privacy/">Privacy</a>
+  </div></footer>
+</body>
+</html>

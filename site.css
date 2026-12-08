@@ -1,0 +1,106 @@
+/* Spider Confidence Workbook: sales test site. Same calm palette as the app. */
+:root {
+  --paper: #f6f5f1;
+  --card: #ffffff;
+  --ink: #182125;
+  --muted: #4d5a60;
+  --line: #c5ced1;
+  --edge: #7a8a90;
+  --accent: #1d5a66;
+  --accent-soft: #dcecef;
+  --on-accent: #ffffff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12181a;
+    --card: #1b2326;
+    --ink: #edf1f2;
+    --muted: #a9b5ba;
+    --line: #3a474d;
+    --edge: #6f7f86;
+    --accent: #86c8d4;
+    --accent-soft: #1d3a41;
+    --on-accent: #0b1719;
+  }
+}
+
+* { box-sizing: border-box; }
+html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55; overflow-wrap: anywhere;
+}
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 16px; }
+.stack > * + * { margin-top: 1rem; }
+.stack-lg > * + * { margin-top: 2.5rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+
+header.site { border-bottom: 1px solid var(--line); background: var(--card); }
+header.site .wrap { display: flex; align-items: center; min-height: 3.5rem; }
+header.site a { color: var(--ink); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; min-height: 48px; }
+
+main { padding: 2rem 0 3rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  padding: 0.6rem 1.4rem; border-radius: 14px; border: 2px solid var(--accent);
+  background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600;
+  text-decoration: none; cursor: pointer; text-align: center;
+}
+.btn.secondary { background: var(--card); color: var(--ink); border-color: var(--edge); }
+.btn.block { display: flex; width: 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.textlink { display: inline-flex; align-items: center; min-height: 48px; }
+
+.trust { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }
+.trust li { border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.8rem; font-size: 0.85rem; background: var(--card); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.25rem; }
+.soft { background: var(--accent-soft); border-color: transparent; }
+
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 0.75rem; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; align-items: start; }
+ol.steps li::before {
+  content: counter(s); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  background: var(--accent-soft); color: var(--ink); font-weight: 700;
+}
+
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.shots figure { margin: 0; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+.shots figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; }
+
+ul.plain { padding-left: 1.2rem; margin: 0; }
+ul.plain li + li { margin-top: 0.4rem; }
+
+.price { font-size: 2.25rem; font-weight: 700; line-height: 1; }
+
+details { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 0 1rem; }
+details + details { margin-top: 0.6rem; }
+summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+details > div { padding: 0 0 1rem; }
+
+form label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+input[type=email] {
+  width: 100%; min-height: 48px; padding: 0.5rem 0.8rem; font: inherit; color: var(--ink);
+  background: var(--card); border: 2px solid var(--edge); border-radius: 12px;
+}
+.check { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.6rem; align-items: start; font-weight: 400 !important; }
+.check input { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; accent-color: var(--accent); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+footer.site { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; }
+footer.site .wrap { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.85rem; color: var(--muted); }
+footer.site a { display: inline-flex; align-items: center; min-height: 44px; }
