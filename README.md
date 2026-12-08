@@ -27,7 +27,7 @@ The email form needs Cloudflare to run a small piece of code (`functions/api/sig
 
 1. **GitHub:** create a new repository, for example `spider-workbook-site`. Private is fine. Upload everything in this folder, including the `functions` folder and the `_headers` file. Drag the contents in, not the folder itself.
 2. **Cloudflare, create the site:** Workers & Pages, then Create application, then Pages, then Connect to Git. Pick the repository. Build settings: framework preset **None**, build command **empty**, build output directory **/** (the top of the repository). Save and Deploy. Your free address will look like `spider-workbook-site.pages.dev`.
-3. **Turn on Web Analytics:** in the Pages project, open Metrics and select **Enable** under Web Analytics. It starts on the next deployment.
+3. **Web Analytics:** already built in. Every page carries the Cloudflare Web Analytics snippet with this site's token, so leave the Web Analytics site in its manual ("JS snippet") mode. Do not also turn on automatic setup, or each visit is counted twice. To use a different Cloudflare site, replace the token in the `<head>` of each HTML page.
 4. **Create the email list:** in the Cloudflare dashboard, open Workers KV (under Storage and databases) and create a namespace called `workbook-signups`.
 5. **Connect the list to the site:** in the Pages project, Settings, then Bindings, then Add, then KV namespace. Variable name: **EMAILS** (exactly like that). KV namespace: `workbook-signups`. Save.
 6. **Deploy once more** so steps 3 and 5 take effect: in the project's Deployments, open the latest one and choose Retry deployment (or upload any small change to GitHub).
