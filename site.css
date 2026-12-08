@@ -41,8 +41,9 @@ a { color: var(--accent); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 .wrap { max-width: 44rem; margin: 0 auto; padding: 0 16px; }
-.stack > * + * { margin-top: 1rem; }
-.stack-lg > * + * { margin-top: 2.5rem; }
+/* Spacing between blocks uses gap, so a list or card that resets its own margins can never touch its neighbour. */
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+.stack-lg { display: flex; flex-direction: column; gap: 3rem; }
 .muted { color: var(--muted); }
 .small { font-size: 0.85rem; }
 
