@@ -4,7 +4,7 @@
 
 const MAX_LEN = 254;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const SOURCES = ["buy", "notify"];
+const SOURCES = ["notify", "buy"];
 
 function page(title, text, status = 400) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
