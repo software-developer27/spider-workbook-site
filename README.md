@@ -21,6 +21,13 @@ All of it is kept in one KV namespace, `workbook-signups`. Tap and step counts s
 
 `https://spider-confidence.pages.dev/open` opens the workbook directly and is counted like the Open button (file `_redirects`). Share this one instead of the app's own long address.
 
+## Search engines and link previews
+
+- `index.html` has a search title and description, a canonical address, share-preview tags and a short structured description (free web app).
+- `img/share.png` is the picture shown when the link is shared (1200 x 630, no spider).
+- `robots.txt` lets search engines read the site but not the counters under `/api/`; `sitemap.xml` lists the home page.
+- A new site is not found by Google until it is submitted: add `https://spider-confidence.pages.dev/` as a **URL prefix** property in Google Search Console, verify it with the HTML file Google offers (upload it to this repo), submit `sitemap.xml`, and request indexing of the home page. Bing Webmaster Tools can import it from Search Console.
+
 ## The stats page
 
 Open `https://spider-confidence.pages.dev/api/stats?key=YOUR_KEY` and bookmark it. It shows one table for the site and one for the workbook: all time, the last 7 days and today, plus how many of the people who started reached each step. It reads only the names of the KV entries and never shows an email address.
@@ -68,9 +75,10 @@ The forms and counters need Cloudflare to run the small files in `functions/`. D
 | `privacy/` | What is kept and why |
 | `404.html` | Page not found |
 | `site.css` | Styles, same calm colours as the app, light and dark |
-| `img/` | Four screenshots of the app. None shows a spider. |
+| `img/` | Four screenshots of the app and `share.png`, the link preview. None shows a spider. |
 | `functions/api/go.js` | Counts a tap on Open or the email link, then opens it |
 | `functions/api/signup.js` | Receives the form and stores the email |
 | `functions/api/stats.js` | The private stats page |
 | `_headers` | Basic security headers |
 | `_redirects` | The short link `/open`: counts the tap, then opens the app |
+| `robots.txt`, `sitemap.xml` | What search engines may read, and the page list for them |
