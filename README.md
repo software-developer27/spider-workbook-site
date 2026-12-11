@@ -3,7 +3,7 @@
 The public page for the free workbook. It explains the workbook, opens the app, offers one email when a new workbook is out, and gives you all the numbers on one private page.
 
 - **SITE** (this folder, repo `spider-workbook-site`, address `spider-confidence.pages.dev`): explains, counts taps, keeps emails.
-- **APP** (repo `spider-confidence-app`, address like `spider-confidence-app.<your-name>.workers.dev`): the workbook itself. Built and deployed separately; see its own README.
+- **APP** (repo `spider-confidence-app`, address `spider-confidence-app.paulatim.workers.dev`): the workbook itself. Built and deployed separately; see its own README.
 
 ## What it counts
 
@@ -17,6 +17,10 @@ The public page for the free workbook. It explains the workbook, opens the app, 
 
 All of it is kept in one KV namespace, `workbook-signups`. Tap and step counts store nothing about the person and delete themselves after about 13 months.
 
+## The short link to share
+
+`https://spider-confidence.pages.dev/open` opens the workbook directly and is counted like the Open button (file `_redirects`). Share this one instead of the app's own long address.
+
 ## The stats page
 
 Open `https://spider-confidence.pages.dev/api/stats?key=YOUR_KEY` and bookmark it. It shows one table for the site and one for the workbook: all time, the last 7 days and today, plus how many of the people who started reached each step. It reads only the names of the KV entries and never shows an email address.
@@ -26,7 +30,7 @@ To set it up: in the Pages project, **Settings**, **Variables and secrets**, add
 ## Before you upload
 
 1. In `privacy/index.html`, replace **YOUR NAME** with your name.
-2. After the app is online, add a variable `APP_URL` with the app's address (Settings, Variables and secrets), then retry the deployment. Until then, **Open the workbook** shows a short note saying the address is not set.
+2. The app's address is written in `functions/api/go.js` (`APP_ADDRESS`). If the app ever moves, change that line, or add a variable `APP_URL` in the site's settings and retry the deployment.
 
 ## Put it online (free)
 
@@ -69,3 +73,4 @@ The forms and counters need Cloudflare to run the small files in `functions/`. D
 | `functions/api/signup.js` | Receives the form and stores the email |
 | `functions/api/stats.js` | The private stats page |
 | `_headers` | Basic security headers |
+| `_redirects` | The short link `/open`: counts the tap, then opens the app |
